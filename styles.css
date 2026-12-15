@@ -885,3 +885,26 @@ body {
     font-size: 0.85rem;
   }
 }
+
+/* Floating WhatsApp Button Mobile Fix */
+.floating-wa-btn {
+  position: fixed !important;
+  bottom: 16px !important;
+  right: 16px !important;
+  left: auto !important;
+  max-width: calc(100vw - 32px) !important;
+  z-index: 999 !important;
+  background: #25D366 !important;
+  color: #ffffff !important;
+  padding: 0.7rem 1rem !important;
+  border-radius: 999px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 0.5rem !important;
+  font-size: 0.9rem !important;
+  font-weight: 700 !important;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.4) !important;
+  text-decoration: none !important;
+  white-space: nowrap !important;
+}

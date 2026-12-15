@@ -65,7 +65,7 @@ function renderAdminDashboard() {
               <option value="Dispatched via Intercity Bus/Courier" ${o.status.includes("Intercity") ? "selected" : ""}>Intercity Dispatched</option>
               <option value="Delivered Successfully" ${o.status.includes("Delivered") ? "selected" : ""}>Delivered</option>
             </select>
-            <a href="https://wa.me{formatZimPhone(o.phone)}?text=Hello%20${encodeURIComponent(o.customer)},%20your%20SuitsWorld%20order%20${o.id}%20status%20is%20now:%20${encodeURIComponent(o.status)}" target="_blank" class="btn-outline" style="padding:0.4rem 0.7rem;font-size:0.8rem;">Notify WhatsApp</a>
+            <a href="https://wa.me/${formatZimPhone(o.phone)}?text=Hello%20${encodeURIComponent(o.customer)},%20your%20SuitsWorld%20order%20${o.id}%20status%20is%20now:%20${encodeURIComponent(o.status)}" target="_blank" class="btn-outline" style="padding:0.4rem 0.7rem;font-size:0.8rem;">Notify WhatsApp</a>
           </div>
         </div>
       `;
