@@ -139,3 +139,14 @@ renderFilters();
 renderProducts();
 updateCart();
 
+
+const bagWaBtn = document.getElementById("bagWhatsappBtn");
+if (bagWaBtn) {
+  bagWaBtn.onclick = () => {
+    if (cart.length === 0) return alert("Add at least one item to your bag first.");
+    const lines = cart.map((item, i) => `${i + 1}. ${item.name} (${item.priceLabel})`).join("%0A");
+    const total = cart.reduce((s, item) => s + item.price, 0).toFixed(2);
+    const msg = `Hello The SuitsWorld Zimbabwe, I would like to place an order:%0A%0A${lines}%0A%0AEstimated Total: $${total} USD`;
+    window.open(`https://wa.me{msg}`, "_blank");
+  };
+}

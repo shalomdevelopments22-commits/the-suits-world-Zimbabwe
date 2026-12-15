@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>The SuitsWorld Zimbabwe | Buy Online & AI Stylist</title>
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="styles.css?v=4" />
   <link rel="preconnect" href="https://googleapis.com">
   <link href="https://googleapis.com" rel="stylesheet">
 </head>
@@ -20,15 +20,19 @@
     </div>
   </div>
 
-  <header class="navbar">
-    <div class="brand">
-      <span class="brand-title">THE SUITSWORLD</span>
-      <span class="brand-sub">ZIMBABWE</span>
+    <header class="navbar">
+    <div class="nav-top-row">
+      <div class="brand">
+        <span class="brand-title">THE SUITSWORLD</span>
+        <span class="brand-sub">ZIMBABWE</span>
+      </div>
+      <div class="nav-buttons">
+        <button id="openAiBtn" class="ai-nav-btn">✨ AI Stylist</button>
+        <button id="openCartBtn" class="cart-btn">Bag (<span id="cartCount">0</span>)</button>
+      </div>
     </div>
-    <div class="nav-actions">
+    <div class="nav-search-row">
       <input type="text" id="searchInput" placeholder="Search suits, shoes, accessories..." />
-      <button id="openAiBtn" class="ai-nav-btn">✨ AI Stylist &amp; Tracker</button>
-      <button id="openCartBtn" class="cart-btn">Bag (<span id="cartCount">0</span>)</button>
     </div>
   </header>
 
@@ -64,6 +68,7 @@
         <strong id="cartTotal">$0.00</strong>
       </div>
       <button id="openCheckoutBtn" class="btn-gold full-width">Proceed to Online Checkout</button>
+      <button id="bagWhatsappBtn" class="btn-wa-bag full-width">💬 Order Bag via WhatsApp</button>
     </div>
   </aside>
 
@@ -141,8 +146,15 @@
 
   <script src="catalogue.js"></script>
   <script src="ai-assistant.js"></script>
+  <!-- Floating WhatsApp Direct Chat Button -->
+  <a href="https://wa.me." target="_blank" rel="noopener" class="floating-wa-btn" aria-label="Chat on WhatsApp">
+    <span class="wa-icon">💬</span>
+    <span class="wa-label">WhatsApp Us</span>
+  </a>
 </body>
 </html>
+
+
 
 
 

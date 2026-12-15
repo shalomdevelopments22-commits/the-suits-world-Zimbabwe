@@ -654,3 +654,234 @@ body {
     grid-template-columns: 1fr;
   }
 }
+/* Clean Professional Header & Prominent AI + Bag Controls */
+.navbar {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 0.9rem 1.5rem;
+}
+
+.nav-top-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  gap: 0.75rem;
+}
+
+.nav-buttons {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-shrink: 0;
+}
+
+.nav-search-row {
+  width: 100%;
+}
+
+.nav-search-row #searchInput {
+  width: 100%;
+  min-width: 0;
+  padding: 0.65rem 1rem;
+}
+
+/* Mobile Layout Overrides (Phones & Narrow Screens) */
+@media (max-width: 768px) {
+  .top-bar {
+    padding: 0.6rem 0.9rem;
+    font-size: 0.78rem;
+    line-height: 1.4;
+    gap: 0.35rem;
+  }
+
+  .top-info-group {
+    gap: 0.25rem 0.75rem;
+  }
+
+  .navbar {
+    padding: 0.75rem 0.9rem;
+    gap: 0.6rem;
+  }
+
+  .brand-title {
+    font-size: 1.15rem;
+    letter-spacing: 1px;
+  }
+
+  .brand-sub {
+    font-size: 0.62rem;
+    letter-spacing: 3px;
+  }
+
+  .ai-nav-btn, .cart-btn {
+    padding: 0.5rem 0.7rem;
+    font-size: 0.8rem;
+    white-space: nowrap;
+  }
+
+  /* Compact, well-proportioned Hero Launch Section */
+  .hero {
+    padding: 2rem 1rem;
+  }
+
+  .hero-kicker {
+    font-size: 0.7rem;
+    letter-spacing: 2px;
+    margin-bottom: 0.4rem;
+  }
+
+  .hero h1 {
+    font-size: 1.75rem;
+    line-height: 1.2;
+    margin-bottom: 0.65rem;
+  }
+
+  .hero-desc {
+    font-size: 0.88rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .hero-buttons {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.6rem;
+  }
+
+  .hero-buttons a, .hero-buttons button {
+    padding: 0.7rem 0.5rem;
+    font-size: 0.82rem;
+    text-align: center;
+  }
+
+  /* Strict 2-Column Side-by-Side Product Listings */
+  .container {
+    padding: 1.25rem 0.75rem;
+  }
+
+  .filter-bar {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding-bottom: 0.4rem;
+    margin-bottom: 1rem;
+    gap: 0.45rem;
+  }
+
+  .filter-btn {
+    padding: 0.4rem 0.8rem;
+    font-size: 0.78rem;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .product-grid {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 0.65rem !important;
+  }
+
+  .card {
+    border-radius: 8px;
+  }
+
+  .card-banner {
+    height: 95px;
+    padding: 0.5rem;
+  }
+
+  .card-banner strong {
+    font-size: 0.9rem !important;
+    line-height: 1.25;
+  }
+
+  .card-cat {
+    font-size: 0.62rem;
+    padding: 0.15rem 0.45rem;
+    top: 6px;
+    left: 6px;
+  }
+
+  .card-body {
+    padding: 0.7rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    flex: 1;
+  }
+
+  .card-title {
+    font-size: 0.88rem;
+    line-height: 1.25;
+    margin-bottom: 0.3rem;
+  }
+
+  .card-details {
+    font-size: 0.74rem;
+    line-height: 1.3;
+    margin-bottom: 0.6rem;
+  }
+
+  .card-footer {
+    padding-top: 0.5rem;
+    gap: 0.35rem;
+  }
+
+  .price {
+    font-size: 0.88rem;
+  }
+
+  .add-btn {
+    padding: 0.3rem 0.55rem;
+    font-size: 0.75rem;
+  }
+}
+/* Floating WhatsApp Redirect Button */
+.floating-wa-btn {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  z-index: 180;
+  background: #25D366;
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 0.92rem;
+  padding: 0.75rem 1.15rem;
+  border-radius: 999px;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  box-shadow: 0 6px 20px rgba(37, 211, 102, 0.35);
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.floating-wa-btn:hover {
+  background: #1ebe5d;
+  transform: translateY(-2px);
+}
+
+.btn-wa-bag {
+  margin-top: 0.55rem;
+  background: #25D366;
+  color: #ffffff;
+  padding: 0.75rem 1rem;
+  border-radius: 6px;
+  font-weight: 700;
+  border: none;
+  cursor: pointer;
+  display: inline-block;
+}
+
+.btn-wa-bag:hover {
+  background: #1ebe5d;
+}
+
+@media (max-width: 768px) {
+  .floating-wa-btn {
+    bottom: 14px;
+    right: 14px;
+    padding: 0.65rem 0.95rem;
+    font-size: 0.85rem;
+  }
+}
