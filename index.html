@@ -1,0 +1,149 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The SuitsWorld Zimbabwe | Buy Online & AI Stylist</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="preconnect" href="https://googleapis.com">
+  <link href="https://googleapis.com" rel="stylesheet">
+</head>
+<body>
+      <div class="top-bar">
+    <div class="top-info-group">
+      <span class="top-address">📍 61 Samora Machel Ave (Cnr 1st St, Samora Entrance), Harare</span>
+      <span class="top-contact">📞 Call / WhatsApp: <a href="tel:+263790600881">+263 79 060 0881</a> &nbsp;|&nbsp; <a href="https://wa.me" target="_blank">Chat on WhatsApp</a></span>
+    </div>
+    <div class="top-info-group">
+      <span>🕒 Open Daily: 08:00 – 18:00</span>
+      <span>🚚 Harare Same-Day &amp; Countrywide Delivery</span>
+    </div>
+  </div>
+
+  <header class="navbar">
+    <div class="brand">
+      <span class="brand-title">THE SUITSWORLD</span>
+      <span class="brand-sub">ZIMBABWE</span>
+    </div>
+    <div class="nav-actions">
+      <input type="text" id="searchInput" placeholder="Search suits, shoes, accessories..." />
+      <button id="openAiBtn" class="ai-nav-btn">✨ AI Stylist &amp; Tracker</button>
+      <button id="openCartBtn" class="cart-btn">Bag (<span id="cartCount">0</span>)</button>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-content">
+      <p class="hero-kicker">HARARE'S PREMIER FORMAL WEAR STORE</p>
+      <h1>Look Expensive After Spending Less</h1>
+      <p class="hero-desc">
+        Shop online in USD, let our AI Stylist build a complete outfit for your event &amp; budget, or track your courier delivery schedule in real time.
+      </p>
+      <div class="hero-buttons">
+        <a href="#catalogue" class="btn-gold">Shop Online Catalogue</a>
+        <button id="heroAiBtn" class="btn-outline">Ask AI to Build My Look</button>
+      </div>
+    </div>
+  </section>
+
+  <main id="catalogue" class="container">
+    <div class="filter-bar" id="categoryFilters"></div>
+    <div class="product-grid" id="productGrid"></div>
+  </main>
+
+  <!-- Order & Online Checkout Drawer -->
+  <aside id="cartDrawer" class="drawer">
+    <div class="drawer-header">
+      <h2>Online Order &amp; Checkout</h2>
+      <button id="closeCartBtn" class="close-btn">&times;</button>
+    </div>
+    <div id="cartItems" class="drawer-body"></div>
+    <div class="drawer-footer">
+      <div class="cart-total">
+        <span>Total (USD):</span>
+        <strong id="cartTotal">$0.00</strong>
+      </div>
+      <button id="openCheckoutBtn" class="btn-gold full-width">Proceed to Online Checkout</button>
+    </div>
+  </aside>
+
+  <!-- Online Checkout & Delivery Scheduling Modal -->
+  <div id="checkoutModal" class="modal hidden">
+    <div class="modal-card">
+      <div class="drawer-header">
+        <h2>Complete Your Online Order</h2>
+        <button id="closeModalBtn" class="close-btn">&times;</button>
+      </div>
+      <form id="checkoutForm" class="checkout-form">
+        <label>Full Name
+          <input type="text" id="custName" required placeholder="e.g. Tendai Moyo" />
+        </label>
+        <label>WhatsApp / Phone Number
+          <input type="tel" id="custPhone" required placeholder="+263 77..." />
+        </label>
+        <label>Fulfillment Method
+          <select id="deliveryMethod">
+            <option value="Harare Same-Day Delivery (Within 3 Hours)">Harare Same-Day Delivery (Within 3 Hours)</option>
+            <option value="Countrywide Courier (Bulawayo, Mutare, Gweru, Masvingo)">Countrywide Courier (24–48 Hours)</option>
+            <option value="In-Store Pickup (61 Samora Machel Ave, Harare)">In-Store Pickup (Samora Machel Ave)</option>
+          </select>
+        </label>
+        <label>Delivery Address / City
+          <input type="text" id="custAddress" required placeholder="Street, Suburb, or City" />
+        </label>
+        <label>Preferred Delivery Date &amp; Time Window
+          <select id="deliverySlot">
+            <option value="Today • Morning Dispatch (09:00 – 12:00)">Today • Morning Dispatch (09:00 – 12:00)</option>
+            <option value="Today • Afternoon Dispatch (13:00 – 17:30)">Today • Afternoon Dispatch (13:00 – 17:30)</option>
+            <option value="Tomorrow • Morning Dispatch (09:00 – 12:00)">Tomorrow • Morning Dispatch (09:00 – 12:00)</option>
+          </select>
+        </label>
+        <label>Online Payment Method
+          <select id="paymentMethod">
+            <option value="Paynow (EcoCash / OneMoney / Zimswitch)">Paynow (EcoCash / OneMoney / Zimswitch)</option>
+            <option value="InnBucks USD">InnBucks USD</option>
+            <option value="Visa / Mastercard Online">Visa / Mastercard Online</option>
+            <option value="Cash on Delivery (Harare Only)">Cash on Delivery (Harare Only)</option>
+          </select>
+        </label>
+        <button type="submit" class="btn-gold full-width">Pay &amp; Generate Tracking ID</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- AI Stylist, Order Assistant & Delivery Tracker Drawer -->
+  <aside id="aiDrawer" class="drawer ai-drawer">
+    <div class="drawer-header">
+      <div>
+        <h2>SuitsWorld AI Concierge</h2>
+        <span class="ai-status">● Online • Outfit Builder &amp; Delivery Tracker</span>
+      </div>
+      <button id="closeAiBtn" class="close-btn">&times;</button>
+    </div>
+    <div class="quick-prompts">
+      <button onclick="sendQuickPrompt('Build a wedding outfit under $110')">💍 Wedding Look &lt;$110</button>
+      <button onclick="sendQuickPrompt('Build a corporate outfit under $60')">💼 Corporate &lt;$60</button>
+      <button onclick="sendQuickPrompt('Where is my delivery?')">🚚 Track Delivery</button>
+      <button onclick="sendQuickPrompt('Store location & hours')">📍 Hours &amp; Location</button>
+    </div>
+    <div id="chatMessages" class="chat-messages"></div>
+    <form id="chatForm" class="chat-input-bar">
+      <input type="text" id="chatInput" placeholder="Ask about suits, budgets, or Order ID..." required />
+      <button type="submit" class="btn-gold">Send</button>
+    </form>
+  </aside>
+
+      <footer class="footer">
+    <p class="footer-address"><strong>The SuitsWorld Zimbabwe</strong> • 61 Samora Machel Ave (Cnr 1st St, Samora Entrance), Harare</p>
+    <p class="footer-contact">📞 Voice &amp; WhatsApp Orders: <a href="tel:+263790600881">+263 79 060 0881</a> &nbsp;|&nbsp; <a href="https://wa.me" target="_blank">Message Us on WhatsApp</a> &nbsp;|&nbsp; Open Mon – Sun: 08:00 – 18:00</p>
+    <p style="margin-top:0.75rem;font-size:0.85rem;"><a href="admin.html" style="color:#d4af37;text-decoration:underline;">🔒 Staff Admin Portal</a></p>
+  </footer>
+
+  <script src="catalogue.js"></script>
+  <script src="ai-assistant.js"></script>
+</body>
+</html>
+
+
+
+

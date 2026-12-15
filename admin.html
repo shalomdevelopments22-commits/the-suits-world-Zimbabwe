@@ -1,0 +1,86 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Portal | The SuitsWorld Zimbabwe</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link href="https://googleapis.com" rel="stylesheet">
+</head>
+<body>
+  <!-- Admin Login Gate -->
+  <div id="loginGate" class="modal">
+    <div class="modal-card" style="max-width:380px;text-align:center;">
+      <h2 style="font-family:'Playfair Display',serif;color:var(--gold);margin-bottom:0.5rem;">SuitsWorld Admin</h2>
+      <p style="font-size:0.85rem;color:var(--text-muted);margin-bottom:1.25rem;">Enter Staff PIN to manage catalogue &amp; deliveries</p>
+      <form id="loginForm" class="checkout-form">
+        <input type="password" id="adminPinInput" placeholder="Enter PIN (Default: 2026)" required style="text-align:center;font-size:1.1rem;letter-spacing:4px;" />
+        <button type="submit" class="btn-gold full-width">Unlock Dashboard</button>
+      </form>
+      <p style="margin-top:1rem;"><a href="index.html" style="color:var(--gold);font-size:0.85rem;">← Back to Storefront</a></p>
+    </div>
+  </div>
+
+  <header class="navbar">
+    <div class="brand">
+      <span class="brand-title">SUITSWORLD ADMIN</span>
+      <span class="brand-sub">MANAGEMENT PORTAL</span>
+    </div>
+    <div class="nav-actions">
+      <a href="index.html" class="btn-outline" style="padding:0.55rem 1rem;font-size:0.85rem;">View Live Store →</a>
+      <button onclick="logoutAdmin()" class="cart-btn" style="background:#ef4444;color:#fff;">Lock</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- KPI Summary Cards -->
+    <div class="admin-stats">
+      <div class="stat-box"><span>Total Products</span><strong id="statProducts">0</strong></div>
+      <div class="stat-box"><span>Active Orders</span><strong id="statOrders">0</strong></div>
+      <div class="stat-box"><span>Estimated Revenue</span><strong id="statRevenue">$0.00</strong></div>
+    </div>
+
+    <!-- Navigation Tabs -->
+    <div class="filter-bar" style="margin-top:2rem;">
+      <button class="filter-btn active" id="tabOrdersBtn" onclick="switchAdminTab('orders')">🚚 Customer Orders &amp; Delivery Schedule</button>
+      <button class="filter-btn" id="tabProductsBtn" onclick="switchAdminTab('products')">👔 Manage Catalogue &amp; Prices</button>
+    </div>
+
+    <!-- Section 1: Orders & Delivery Management -->
+    <section id="ordersSection">
+      <div id="adminOrdersList" class="admin-list"></div>
+    </section>
+
+    <!-- Section 2: Catalogue & Inventory Management -->
+    <section id="productsSection" class="hidden">
+      <div class="modal-card" style="max-width:100%;margin-bottom:2rem;">
+        <h3 style="color:var(--gold);margin-bottom:0.75rem;">+ Add New Suit / Item to Storefront</h3>
+        <form id="addProductForm" class="admin-grid-form">
+          <input type="text" id="newProdName" placeholder="Item Name (e.g. Royal Blue 3-Piece)" required />
+          <select id="newProdCat">
+            <option value="Men's Suits">Men's Suits</option>
+            <option value="Shirts & Outerwear">Shirts &amp; Outerwear</option>
+            <option value="Ladies' Wear">Ladies' Wear</option>
+            <option value="Kids' Suits">Kids' Suits</option>
+            <option value="Footwear">Footwear</option>
+            <option value="Accessories">Accessories</option>
+            <option value="Home & Care">Home &amp; Care</option>
+          </select>
+          <input type="number" id="newProdPrice" placeholder="Price USD (e.g. 65)" min="0" step="0.01" required />
+          <input type="text" id="newProdImage" placeholder="Image path (e.g. images/suit1.jpg) - Optional" />
+          <input type="text" id="newProdDetails" placeholder="Sizes, colors, availability..." required />
+          <button type="submit" class="btn-gold">Publish to Store</button>
+        </form>
+      </div>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem;">
+        <h3>Current Catalogue Items</h3>
+        <button onclick="resetCatalogueDefaults()" class="btn-outline" style="padding:0.4rem 0.8rem;font-size:0.8rem;">Reset to Default PDF Catalogue</button>
+      </div>
+      <div id="adminProductsList" class="admin-list"></div>
+    </section>
+  </main>
+
+  <script src="catalogue.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>
