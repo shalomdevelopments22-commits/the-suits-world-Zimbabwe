@@ -1,4 +1,11 @@
-﻿const ADMIN_PIN = "2026";
+﻿function formatZimPhone(rawPhone) {
+  let digits = (rawPhone || "").replace(/\D/g, "");
+  if (digits.startsWith("0")) {
+    digits = "263" + digits.slice(1);
+  }
+  return digits;
+}
+const ADMIN_PIN = "2026";
 
 if (sessionStorage.getItem("sw_admin_auth") === "true") {
   document.getElementById("loginGate").classList.add("hidden");
@@ -58,7 +65,7 @@ function renderAdminDashboard() {
               <option value="Dispatched via Intercity Bus/Courier" ${o.status.includes("Intercity") ? "selected" : ""}>Intercity Dispatched</option>
               <option value="Delivered Successfully" ${o.status.includes("Delivered") ? "selected" : ""}>Delivered</option>
             </select>
-            <a href="https://wa.me{o.phone.replace(/\D/g, '')}?text=Hello%20${encodeURIComponent(o.customer)},%20your%20SuitsWorld%20order%20${o.id}%20status%20is%20now:%20${encodeURIComponent(o.status)}" target="_blank" class="btn-outline" style="padding:0.4rem 0.7rem;font-size:0.8rem;">Notify WhatsApp</a>
+            <a href="https://wa.me{formatZimPhone(o.phone)}?text=Hello%20${encodeURIComponent(o.customer)},%20your%20SuitsWorld%20order%20${o.id}%20status%20is%20now:%20${encodeURIComponent(o.status)}" target="_blank" class="btn-outline" style="padding:0.4rem 0.7rem;font-size:0.8rem;">Notify WhatsApp</a>
           </div>
         </div>
       `;
@@ -136,3 +143,4 @@ function resetCatalogueDefaults() {
 }
 
 renderAdminDashboard();
+
