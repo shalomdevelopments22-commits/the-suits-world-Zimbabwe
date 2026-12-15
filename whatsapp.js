@@ -1,16 +1,32 @@
 ﻿document.addEventListener("DOMContentLoaded", () => {
   const phone = "263790600881";
-  const baseUrl = "https://whatsapp.com";
 
-  function buildWaUrl(message) {
-    return `${baseUrl}?phone=${phone}&text=${encodeURIComponent(message)}`;
+  function openWhatsAppChat(message) {
+    const encoded = encodeURIComponent(message);
+    const appUri = `whatsapp://send?phone=${phone}&text=${encoded}`;
+    const webUrl = `https://whatsapp.com{phone}&text=${encoded}`;
+
+    const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+    if (isMobile) {
+      window.location.href = appUri;
+      setTimeout(() => {
+        if (!document.hidden) {
+          window.open(webUrl, "_blank", "noopener");
+        }
+      }, 1500);
+    } else {
+      window.open(webUrl, "_blank", "noopener");
+    }
   }
 
-  // 1. Update all static & floating WhatsApp links
+  // 1. Wire up all WhatsApp links and the floating button
+  const defaultMsg = "Hello The SuitsWorld Zimbabwe, I would like to inquire about your suits.";
   document.querySelectorAll('a[href*="wa.me"], a[href*="whatsapp"], #floatingWaLink').forEach(link => {
-    link.href = buildWaUrl("Hello The SuitsWorld Zimbabwe, I would like to inquire about your suits.");
-    link.target = "_blank";
-    link.rel = "noopener";
+    link.href = `https://whatsapp.com{phone}&text=${encodeURIComponent(defaultMsg)}`;
+    link.addEventListener("click", (e) => {
+      e.preventDefault();
+      openWhatsAppChat(defaultMsg);
+    });
   });
 
   // 2. Wire up the Order Bag WhatsApp checkout button
@@ -25,7 +41,7 @@
       const lines = cart.map((item, i) => `${i + 1}. ${item.name} (${item.priceLabel})`).join("\n");
       const total = cart.reduce((sum, item) => sum + Number(item.price || 0), 0).toFixed(2);
       const msg = `Hello The SuitsWorld Zimbabwe, I would like to place an order:\n\n${lines}\n\nEstimated Total: $${total} USD`;
-      window.open(buildWaUrl(msg), "_blank", "noopener");
+      openWhatsAppChat(msg);
     };
   }
 });

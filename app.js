@@ -164,7 +164,7 @@ document.getElementById("checkoutWhatsappBtn").onclick = () => {
   const lines = cart.map((item, i) => `${i + 1}. ${item.name} (${item.priceLabel})`).join("%0A");
   const total = cart.reduce((sum, item) => sum + item.price, 0).toFixed(2);
   const text = `Hello The SuitsWorld Zimbabwe, I would like to order:%0A%0A${lines}%0A%0AEstimated Total: $${total} USD`;
-  window.open(`https://wa.me{text}`, "_blank");
+  window.open(`https://whatsapp.com{text}`, "_blank");
 };
 
 renderFilters();
