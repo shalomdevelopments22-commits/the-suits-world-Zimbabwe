@@ -150,3 +150,5 @@ if (bagWaBtn) {
     window.open(`https://wa.me{msg}`, "_blank");
   };
 }
+
+
